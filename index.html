@@ -99,7 +99,7 @@ button.b:active{transform:scale(.96)}
     <p>Prépare-toi pour des semaines pleines de surprises, de douceurs et de petites attentions jusqu'à Noël.</p>
     <div class="player"><div id="yt"></div></div>
     <p id="playHelp">Appuie sur la vidéo pour lancer la musique !</p>
-    <a id="ytLink" class="b pink" href="https://www.youtube.com/watch?v=aAkMkVFwAoo&t=12s" target="_blank" rel="noopener" style="display:none;text-decoration:none;margin-top:10px">Lancer la musique de Noël</a>
+    <a id="ytLink" class="b pink" href="https://www.youtube.com/watch?v=2qIZ1A3P8po&t=12s" target="_blank" rel="noopener" style="display:none;text-decoration:none;margin-top:10px">Lancer la musique de Noël</a>
     <div class="rule"></div>
     <p class="count"><b id="days">–</b><span id="daysLabel">jours de surprises avant Noël</span></p>
     <div class="btns">
@@ -143,7 +143,7 @@ if(n===0){d.textContent='Joyeux Noël !';l.textContent=''}else if(n===1)l.textCo
 let player=null,ready=false,wantPlay=false;
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
 function onYouTubeIframeAPIReady(){
- player=new YT.Player('yt',{videoId:'aAkMkVFwAoo',playerVars:{playsinline:1,origin:location.origin,start:12,rel:0,modestbranding:1,controls:1},
+ player=new YT.Player('yt',{videoId:'2qIZ1A3P8po',playerVars:{playsinline:1,origin:location.origin,start:12,rel:0,modestbranding:1,controls:1},
   events:{onReady:()=>{ready=true;player.setVolume(100);if(wantPlay)startMusic()},
           onError:()=>{document.getElementById('playHelp').style.display='none';document.getElementById('ytLink').style.display='inline-block'},
           onStateChange:e=>{if(e.data===1)document.getElementById('playHelp').style.display='none'}}});
