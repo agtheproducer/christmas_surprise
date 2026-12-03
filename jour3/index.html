@@ -158,9 +158,10 @@ function runAway(px,py){
   const now=Date.now();if(now-lastMove<250)return;lastMove=now;
   escapes++;
   const w=btn.offsetWidth,h=btn.offsetHeight,minY=document.querySelector('.deer-wrap').getBoundingClientRect().bottom+14,maxY=innerHeight-h-60,maxX=innerWidth-w-12;
-  let x,y,n=0;
-  do{x=12+Math.random()*Math.max(1,maxX-12);y=minY+Math.random()*Math.max(1,maxY-minY);n++}
-  while(Math.hypot(x+w/2-px,y+h/2-py)<170&&n<40);
+  /* try many spots and keep the one farthest from her finger */
+  let x=12,y=minY,best=-1;
+  for(let n=0;n<60;n++){const cx=12+Math.random()*Math.max(1,maxX-12),cy=minY+Math.random()*Math.max(1,maxY-minY);
+    const d=Math.hypot(cx+w/2-px,cy+h/2-py);if(d>best){best=d;x=cx;y=cy}}
   place(x,y);
   deer.classList.remove('laugh');void deer.getBoundingClientRect();deer.classList.add('laugh');
   if(navigator.vibrate)navigator.vibrate(30);
