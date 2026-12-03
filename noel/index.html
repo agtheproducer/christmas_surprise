@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Ta surprise du jour</title>
+<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#1f3b2d;color:#f4b6cc;font-family:Georgia,serif;font-size:22px;text-align:center}</style>
+</head>
+<body>
+<p>Le renne cherche ta surprise du jour…</p>
+<script>
+/* One permanent address for the printed card.
+   To add a new day: put the page in its own folder and add a line below
+   with the date it should go live (YYYY-MM-DD, Zurich time). */
+const DAYS = [
+  ["2026-12-04", "../jour4/"]
+];
+/* today's date in Zurich, as YYYY-MM-DD */
+const today = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
+const live = DAYS.filter(d => d[0] <= today);
+const pick = (live.length ? live[live.length - 1] : DAYS[0])[1];
+location.replace(pick + "?d=" + today);
+</script>
+</body>
+</html>
